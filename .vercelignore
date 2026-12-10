@@ -1,0 +1,13 @@
+node_modules/
+dist/
+server.js
+.env*
+!.env.example
+skyguard-ai/.venv/
+skyguard-ai/data/raw/
+skyguard-ai/data/processed/
+skyguard-ai/data/injections/
+skyguard-ai/models/*.pkl
+skyguard-ai/models/*.npz
+skyguard-ai/models/lstm/
+skyguard-ai/notebooks/

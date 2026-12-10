@@ -1,0 +1,42 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "services": {
+        "app": {
+            "root": ".",
+            "framework": "vite"
+        },
+        "api": {
+            "root": ".",
+            "runtime": "node",
+            "entrypoint": "server.ts",
+            "bindings": [
+                {
+                    "type": "service",
+                    "service": "skyguard-ai",
+                    "format": "url",
+                    "env": "SKYGUARD_AI_URL"
+                }
+            ]
+        },
+        "skyguard-ai": {
+            "root": "skyguard-ai",
+            "runtime": "python",
+            "entrypoint": "api/index.py",
+            "installCommand": "echo 'Using stdlib Python handler for Vercel runtime'"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/api/(.*)",
+            "destination": {
+                "service": "api"
+            }
+        },
+        {
+            "source": "/(.*)",
+            "destination": {
+                "service": "app"
+            }
+        }
+    ]
+}
